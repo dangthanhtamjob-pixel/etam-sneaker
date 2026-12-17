@@ -6,273 +6,373 @@
 <title>Etam Sneaker</title>
 <meta name="description" content="Etam Sneaker - xem mẫu giày, chọn màu, size và đặt hàng online. Hotline/Zalo 0935935730.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e7e7e7;--soft:#f4f4f2;--acc:#ff4d00;--ok:#0a8a4a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-button,input,textarea{font:inherit;color:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
 img{display:block;max-width:100%}
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
-.bar{max-width:1240px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;margin-right:auto}
-.logo b{color:var(--acc)}
-.phone{color:#fff;text-decoration:none;font-weight:600;font-size:14px;opacity:.9}
-.search{flex:1 1 220px;max-width:420px;border:0;border-radius:999px;padding:10px 16px;font-size:16px;background:#2a2a2a;color:#fff}
-.search::placeholder{color:#aaa}
-.hero{background:var(--acc);color:#fff}
-.hero div{max-width:1240px;margin:auto;padding:28px 16px}
-.hero h1{margin:0;font-size:clamp(28px,5vw,48px);line-height:1.05;font-weight:800;letter-spacing:-1px}
-.hero p{margin:8px 0 0;font-size:16px;max-width:60ch}
-main{max-width:1240px;margin:auto;padding:20px 16px 60px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr));gap:16px}
-.card{background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.card .ph{aspect-ratio:1;background:var(--soft);border-radius:14px;overflow:hidden}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.card:hover img{transform:scale(1.04)}
-.card h3{margin:10px 0 2px;font-size:15px;font-weight:600;line-height:1.3}
+a{color:inherit}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+
+/* ===== Theme 1: Kẹo pastel ===== */
+body[data-t="1"]{--bg:#fff7fb;--card:#fff;--ink:#3b2a4a;--mute:#8b7a99;--line:#f2dcea;--acc:#ff6fa5;--acc2:#7fd8c3;--acc3:#c9b6ff;--soft:#ffe8f2;--font:"Baloo 2","Nunito",system-ui,sans-serif;--r:24px;--btn:#ff6fa5;--btnInk:#fff}
+/* ===== Theme 2: Bento hiện đại ===== */
+body[data-t="2"]{--bg:#f3f3ef;--card:#fff;--ink:#111;--mute:#6b6b6b;--line:#e3e3dd;--acc:#c6ff3d;--acc2:#111;--acc3:#ff5a36;--soft:#ebebe5;--font:"Be Vietnam Pro",system-ui,sans-serif;--r:20px;--btn:#111;--btnInk:#c6ff3d}
+/* ===== Theme 3: Ứng dụng mua sắm ===== */
+body[data-t="3"]{--bg:#f2f7ff;--card:#fff;--ink:#16233b;--mute:#6a7891;--line:#dfe8f6;--acc:#2f7bff;--acc2:#ffd23f;--acc3:#ff8a5b;--soft:#e7f0ff;--font:"Nunito",system-ui,sans-serif;--r:18px;--btn:#2f7bff;--btnInk:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1200px;margin:auto;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.5px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;color:var(--btnInk);font-size:16px}
+body[data-t="2"] .logo i{background:var(--ink);color:var(--acc);border-radius:10px}
+.search{flex:1 1 220px;max-width:380px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-size:16px}
+.zalo{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--btn);color:var(--btnInk);text-decoration:none;font-weight:800;font-size:14px}
+
+/* Hero 1 pastel */
+.h1p{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffe0ee,#e9e2ff 55%,#d9f6ee)}
+.h1p .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:36px 16px 44px}
+.h1p h1{font-size:clamp(34px,6vw,60px);line-height:1;margin:0 0 12px;font-weight:800}
+.h1p h1 span{color:var(--acc)}
+.h1p p{margin:0 0 20px;color:var(--mute);font-size:17px;max-width:46ch}
+.blob{aspect-ratio:1;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;overflow:hidden;border:8px solid #fff;box-shadow:0 20px 50px rgba(255,111,165,.25);max-width:380px;margin-left:auto;background:#fff}
+.blob img{width:100%;height:100%;object-fit:cover}
+.dots{position:absolute;border-radius:50%}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(59,42,74,.06)}
+@media(max-width:640px){.h1p .in{grid-template-columns:1fr}.blob{max-width:260px;margin:0 auto}}
+
+/* Hero 2 bento */
+.h2b{padding:20px 0 8px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(120px,auto);gap:12px}
+.tile{background:var(--card);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.t-big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;cursor:pointer;border:0;text-align:left;padding:24px}
+.t-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.t-big>*{position:relative}
+.t-big small{color:var(--acc);font-weight:800}
+.t-big h2{margin:4px 0;font-size:clamp(26px,4vw,40px);line-height:1.05}
+.t-title{grid-column:span 2;background:var(--acc)}
+.t-title h1{margin:0;font-size:clamp(30px,4.6vw,52px);line-height:1;letter-spacing:-1.5px;font-weight:800}
+.t-title p{margin:10px 0 0;max-width:40ch}
+.t-num b{display:block;font-size:44px;line-height:1;font-weight:800}
+.t-num span{color:var(--mute);font-size:14px}
+.t-dark{background:var(--acc3);color:#fff}
+.t-dark span{color:#fff}
+@media(max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-big{min-height:280px}}
+
+/* Hero 3 app */
+.h3a{padding:18px 0 4px}
+.hello{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.hello h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.1;font-weight:900}
+.hello h1 span{color:var(--acc)}
+.promo{margin-top:16px;border-radius:var(--r);background:linear-gradient(120deg,var(--acc),#6aa8ff);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;overflow:hidden;min-height:180px}
+.promo div{padding:22px}
+.promo h2{margin:0 0 6px;font-size:clamp(22px,3.6vw,32px);line-height:1.1}
+.promo img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;max-height:240px}
+.pill{display:inline-block;background:var(--acc2);color:var(--ink);font-weight:900;border-radius:999px;padding:4px 12px;font-size:13px}
+.rail-h{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}
+.rail-h h3{margin:0;font-size:20px;font-weight:900}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.rail .card{flex:0 0 min(46%,220px);scroll-snap-align:start}
+
+/* Filters */
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 14px}
+.filters h2{margin:0 auto 0 0;font-size:22px;font-weight:800}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+body[data-t="1"] .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+body[data-t="3"] .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sort{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 12px;min-height:40px;font-size:14px;font-weight:700}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:14px;padding-bottom:40px}
+.card{background:var(--card);border:0;padding:8px 8px 12px;border-radius:var(--r);text-align:left;cursor:pointer;box-shadow:0 2px 0 var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.card .ph{aspect-ratio:1;border-radius:calc(var(--r) - 6px);overflow:hidden;background:var(--soft);position:relative}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .bd{position:absolute;left:8px;top:8px;background:var(--card);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+body[data-t="2"] .card .bd{background:var(--acc)}
+body[data-t="1"] .card .bd{background:var(--acc2);color:#123}
+.card h3{margin:10px 6px 2px;font-size:15px;line-height:1.3;font-weight:800}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin:0 6px}
 .card .pr{font-weight:800;color:var(--acc)}
-.card .br{font-size:13px;color:var(--mute)}
-.empty{color:var(--mute);padding:40px 0;text-align:center}
-footer{background:var(--ink);color:#bbb;font-size:14px}
-footer div{max-width:1240px;margin:auto;padding:20px 16px}
-/* Modal */
-dialog{border:0;padding:0;width:min(980px,100vw);max-width:100vw;max-height:100dvh;border-radius:18px;background:#fff;color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.55)}
-@media(max-width:700px){dialog{border-radius:0;height:100dvh;margin:0}}
-.dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-@media(max-width:700px){.dlg{grid-template-columns:minmax(0,1fr)}}
-.gal{background:var(--soft);align-self:start}
+body[data-t="2"] .card .pr{color:var(--ink)}
+.card .plus{width:34px;height:34px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:grid;place-items:center;font-weight:900}
+.empty{color:var(--mute);text-align:center;padding:40px 0;grid-column:1/-1}
+
+/* Sheet */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(1000px,100vw);max-width:100vw;max-height:92dvh;border-radius:28px;overflow:hidden}
+dialog::backdrop{background:rgba(20,10,30,.5)}
+@media(max-width:720px){dialog{margin:auto 0 0;width:100vw;max-height:94dvh;border-radius:26px 26px 0 0}}
+.sh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-height:92dvh}
+@media(max-width:720px){.sh{grid-template-columns:minmax(0,1fr);overflow-y:auto;max-height:94dvh}}
+.gal{background:var(--soft);align-self:start;position:relative}
 .view{position:relative}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:22px;font-weight:900}
 .prev{left:10px}.next{right:10px}
+.count{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
 .thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto}
-.thumbs button{flex:0 0 56px;height:56px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button{flex:0 0 56px;height:56px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none}
 .thumbs button[aria-current=true]{border-color:var(--acc)}
+body[data-t="2"] .thumbs button[aria-current=true]{border-color:var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.info{padding:22px 22px 28px;overflow-y:auto}
-.close{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:22px;cursor:pointer}
+.info{padding:22px 22px 0;overflow-y:auto;display:flex;flex-direction:column}
+@media(max-width:720px){.info{overflow:visible}}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:22px;cursor:pointer}
+.grab{display:none;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.8);position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3}
+@media(max-width:720px){.grab{display:block}}
 .info h2{margin:0;font-size:26px;line-height:1.15;font-weight:800}
-.info .pr{font-size:22px;font-weight:800;color:var(--acc);margin:6px 0 4px}
-.info .desc{color:var(--mute);font-size:15px;margin:6px 0 0;white-space:pre-line}
-.lbl{font-weight:600;font-size:14px;margin:18px 0 8px}
+.info .pr{font-size:24px;font-weight:800;color:var(--acc);margin:4px 0 2px}
+body[data-t="2"] .info .pr{color:var(--ink)}
+.meta{color:var(--mute);font-size:14px}
+.desc{color:var(--mute);margin:8px 0 0;white-space:pre-line}
+.lbl{display:flex;justify-content:space-between;font-weight:800;font-size:15px;margin:18px 0 8px}
+.lbl small{font-weight:500;color:var(--mute)}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
-.opt{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:600}
-.opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
-form{display:grid;gap:10px;margin-top:18px}
-.f input,.f textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
-.f input:focus,.f textarea:focus,.opt:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-.f span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
-.send{min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.opt{min-width:54px;min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-weight:800}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+body[data-t="2"] .opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--acc)}
+.steps{display:flex;gap:6px;margin-top:20px}
+.steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps span.on{background:var(--acc)}
+body[data-t="2"] .steps span.on{background:var(--ink)}
+form{display:grid;gap:10px;margin-top:10px}
+.f input,.f textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.f span{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
+.sticky{position:sticky;bottom:0;background:var(--card);padding:12px 0 18px;margin-top:6px;border-top:1px solid var(--line)}
+.send{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--btn);color:var(--btnInk);font-weight:900;font-size:17px;cursor:pointer}
 .send:disabled{opacity:.6;cursor:wait}
-.err{color:#c00;font-size:14px;min-height:1em;margin:0}
-.done{text-align:center;padding:30px 10px}
-.done .ck{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 12px}
-.done h2{margin:0 0 6px}
+.sum{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
+.err{color:#d22;font-size:14px;min-height:1em;margin:0}
+.done{text-align:center;padding:30px 6px}
+.done .ck{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;font-size:38px;display:grid;place-items:center;margin:0 auto 12px}
+body[data-t="2"] .done .ck{background:var(--ink);color:var(--acc)}
 .done code{font-size:20px;font-weight:800;background:var(--soft);padding:4px 10px;border-radius:8px}
-.demo{background:#fff3cd;color:#664d03;font-size:13px;text-align:center;padding:6px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body[data-t="2"] :focus-visible{outline-color:#111}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:15;width:58px;height:58px;border-radius:50%;background:#0068ff;color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(0,104,255,.35)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 90px}
+.picker{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:30;background:#111;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.picker a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.picker a[aria-current=true]{background:#fff;color:#111}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
-<div id="demo" class="demo" hidden>Bản xem thử: đơn hàng gửi từ trang này không lưu vào Google Sheet.</div>
+<body data-t="2">
 <header><div class="bar">
-  <div class="logo" id="logo">Etam <b>Sneaker</b></div>
-  <a class="phone" id="phone" hidden></a>
+  <a class="logo" href="./" id="logo"><i>E</i><span>Etam Sneaker</span></a>
   <input class="search" id="q" type="search" placeholder="Tìm mẫu giày..." aria-label="Tìm mẫu giày">
+  <a class="zalo" id="zaloTop" target="_blank" rel="noopener">Zalo 0935935730</a>
 </div></header>
-<section class="hero"><div>
-  <h1>Chọn mẫu, chọn size,<br>shop gọi lại xác nhận.</h1>
-  <p>Bấm vào mẫu bạn thích, chọn màu và size rồi gửi phiếu đặt hàng. Shop sẽ liên hệ báo còn hàng và giao tận nơi.</p>
-</div></section>
-<main>
-  <div class="chips" id="brands"></div>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>Không tìm thấy mẫu phù hợp.</p>
+<div id="hero"></div>
+<main class="wrap">
+  <div id="rails"></div>
+  <div class="filters" id="shop">
+    <h2>Tất cả mẫu</h2>
+    <select class="sort" id="sort" aria-label="Sắp xếp">
+      <option value="">Mới nhất</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option>
+    </select>
+  </div>
+  <div class="chips" id="sizes" aria-label="Lọc theo size"></div>
+  <div class="grid" id="grid" style="margin-top:14px"><p class="empty">Đang tải mẫu giày...</p></div>
 </main>
-<footer><div id="foot"></div></footer>
+<footer><div class="wrap" id="foot"></div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a>
+<nav class="picker" id="picker" hidden></nav>
 
 <dialog id="dlg" aria-label="Chi tiết mẫu giày">
-  <button class="close" id="close" aria-label="Đóng">×</button>
-  <div id="dlgBody"></div>
+  <button class="x" id="x" aria-label="Đóng">×</button>
+  <div id="body"></div>
 </dialog>
 
 <script>
-// ====== CÀI ĐẶT ======
+{
 const API_URL = 'https://script.google.com/macros/s/AKfycbwufrdKwKfFHV_yAqsIM4pBLNVPwaejmSGfW_V1NZW8EMSNlC5nDZgHA-PaQTtIbDvB2w/exec';
-const SHOP_OVERRIDE = { name: 'Etam Sneaker', phone: '0935935730' };
+const SHOP = { name: 'Etam Sneaker', phone: '0935935730' };
+const DEFAULT_THEME = '2';
+const params = new URLSearchParams(location.search);
+const T = ['1','2','3'].includes(params.get('mau')) ? params.get('mau') : DEFAULT_THEME;
+document.body.dataset.t = T;
 
-const grid0 = document.getElementById('grid');
-grid0.innerHTML = '<p class="empty">Đang tải mẫu giày...</p>';
-function load(tries) {
-  fetch(API_URL + '?api=products').then(r => r.json()).then(d => {
-    d.shop = Object.assign({}, d.shop, SHOP_OVERRIDE);
-    start(d);
-  }).catch(() => {
-    if (tries > 0) return setTimeout(() => load(tries - 1), 1500);
-    grid0.innerHTML = '<p class="empty">Không tải được danh sách giày. Bạn tải lại trang hoặc gọi/Zalo ' + SHOP_OVERRIDE.phone + ' nhé.</p>';
-  });
-}
-function start(RAW) {
-
-const DEMO = typeof RAW === 'object' && RAW.demo;
-const SHOP = RAW.shop || {name:'Shop Sneaker'};
-const ALL = RAW.products || [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => n ? Number(n).toLocaleString('vi-VN') + 'đ' : 'Liên hệ';
-const img = (src, w) => src.startsWith('drive:') ? 'https://lh3.googleusercontent.com/d/' + src.slice(6) + '=w' + w : src;
-const fallback = src => src.startsWith('drive:') ? 'https://drive.google.com/thumbnail?id=' + src.slice(6) + '&sz=w800' : '';
-const NOIMG = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#f4f4f2"/></svg>');
-const imgTag = (src, w, alt, extra='') => src
-  ? `<img src="${esc(img(src, w))}" data-fb="${esc(fallback(src))}" alt="${esc(alt)}" loading="lazy" ${extra}>`
-  : `<img src="${NOIMG}" alt="">`;
+const src = (s, w) => s.startsWith('drive:') ? 'https://lh3.googleusercontent.com/d/' + s.slice(6) + '=w' + w : s;
+const fb = s => s.startsWith('drive:') ? 'https://drive.google.com/thumbnail?id=' + s.slice(6) + '&sz=w800' : '';
+const img = (s, w, alt='', extra='') => s ? `<img src="${esc(src(s,w))}" data-fb="${esc(fb(s))}" alt="${esc(alt)}" loading="lazy" ${extra}>` : '';
+document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && t.dataset.fb) { const f = t.dataset.fb; t.dataset.fb = ''; t.src = f; } }, true);
+const zalo = 'https://zalo.me/' + SHOP.phone;
+$('zaloTop').href = zalo; $('fab').href = zalo;
+$('foot').innerHTML = `© ${new Date().getFullYear()} ${esc(SHOP.name)} · Hotline/Zalo <a href="tel:${SHOP.phone}">${SHOP.phone}</a>`;
 
-document.addEventListener('error', e => {
-  const t = e.target;
-  if (t.tagName === 'IMG' && t.dataset.fb) { const f = t.dataset.fb; t.dataset.fb = ''; t.src = f; }
-}, true);
-
-// Header
-document.title = SHOP.name;
-const parts = SHOP.name.split(' ');
-$('logo').innerHTML = parts.length > 1 ? esc(parts.slice(0, -1).join(' ')) + ' <b>' + esc(parts.at(-1)) + '</b>' : '<b>' + esc(SHOP.name) + '</b>';
-if (SHOP.phone) { $('phone').hidden = false; $('phone').href = 'tel:' + SHOP.phone; $('phone').textContent = 'Gọi/Zalo: ' + SHOP.phone; }
-$('foot').textContent = '© ' + new Date().getFullYear() + ' ' + SHOP.name + (SHOP.phone ? ' · Hotline/Zalo ' + SHOP.phone : '');
-$('demo').hidden = !DEMO;
-
-// Danh sách + lọc
-let brand = '', q = '';
-const brands = [...new Set(ALL.map(p => p.brand).filter(Boolean))];
-function drawBrands() {
-  if (brands.length < 2) { $('brands').hidden = true; return; }
-  $('brands').innerHTML = ['', ...brands].map(b =>
-    `<button class="chip" data-b="${esc(b)}" aria-pressed="${b === brand}">${b ? esc(b) : 'Tất cả'}</button>`).join('');
+if (params.has('mau')) {
+  $('picker').hidden = false;
+  $('picker').innerHTML = [['1','Mẫu 1 Pastel'],['2','Mẫu 2 Bento'],['3','Mẫu 3 App']].map(([k,l]) => `<a href="?mau=${k}" aria-current="${k===T}">${l}</a>`).join('');
 }
-const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+
+let ALL = [], size = '', q = '', sort = '';
+const sizeRange = p => p.sizes.length ? (p.sizes.length > 1 ? p.sizes[0] + '–' + p.sizes.at(-1) : p.sizes[0]) : '';
+const cardHTML = p => `
+  <button class="card" data-code="${esc(p.code)}">
+    <div class="ph">${img(p.images[0], 500, p.name)}${p.sizes.length ? `<span class="bd">Size ${esc(sizeRange(p))}</span>` : ''}</div>
+    <h3>${esc(p.name)}</h3>
+    <div class="row"><span class="pr">${money(p.price)}</span><span class="plus" aria-hidden="true">+</span></div>
+  </button>`;
+
+function hero() {
+  const f = ALL[0] || {images:[]};
+  const sizes = [...new Set(ALL.flatMap(p => p.sizes))].map(Number).filter(n => n).sort((a,b) => a-b);
+  const minP = Math.min(...ALL.map(p => p.price).filter(Boolean));
+  if (T === '1') return `<section class="h1p"><div class="wrap in">
+      <div><h1>Giày xinh<br>cho mỗi <span>bước chân</span></h1>
+      <p>Chọn mẫu bạn mê, chọn size vừa chân, gửi phiếu là shop gọi lại báo còn hàng ngay.</p>
+      <div class="tagrow"><span class="tag">${ALL.length} mẫu đang có</span>${sizes.length ? `<span class="tag">Size ${sizes[0]}–${sizes.at(-1)}</span>` : ''}<span class="tag">Giao tận nơi</span></div></div>
+      <div class="blob">${img(f.images[0], 800, f.name, 'loading="eager"')}</div>
+    </div></section>`;
+  if (T === '2') return `<section class="h2b wrap"><div class="bento">
+      <button class="tile t-big" data-code="${esc(f.code)}">${img(f.images[0], 1000, f.name, 'loading="eager"')}<small>Nổi bật</small><h2>${esc(f.name)}</h2><span>${money(f.price)} · Bấm để đặt</span></button>
+      <div class="tile t-title"><h1>Etam Sneaker.</h1><p>Chọn mẫu, chọn size, gửi phiếu. Shop gọi lại xác nhận còn hàng và giao tận nơi.</p></div>
+      <div class="tile t-num"><b>${ALL.length}</b><span>mẫu đang có</span></div>
+      <div class="tile t-num t-dark"><b>${sizes.length ? sizes[0] + '–' + sizes.at(-1) : '—'}</b><span>dải size</span></div>
+    </div></section>`;
+  return `<section class="h3a wrap">
+      <div class="hello"><h1>Chào bạn!<br>Hôm nay chọn <span>đôi nào</span>?</h1></div>
+      <div class="promo"><div><span class="pill">Nổi bật · ${money(f.price)}</span><h2>${esc(f.name)}</h2><p style="margin:0 0 12px">Đặt online, shop gọi lại xác nhận size.</p>
+        <button class="send" style="width:auto;padding:0 22px;background:#fff;color:var(--acc)" data-code="${esc(f.code)}">Xem ngay</button></div>${img(f.images[0], 700, f.name, 'loading="eager"')}</div>
+    </section>`;
+}
+
+function rails() {
+  if (T !== '3' || ALL.length < 3) return '';
+  const cheap = [...ALL].sort((a,b) => a.price - b.price).slice(0, 8);
+  return `<div class="rail-h"><h3>Mới về</h3></div><div class="rail">${ALL.slice(0, 8).map(cardHTML).join('')}</div>
+          <div class="rail-h"><h3>Giá tốt</h3></div><div class="rail">${cheap.map(cardHTML).join('')}</div>`;
+}
+
+function drawSizes() {
+  const all = [...new Set(ALL.flatMap(p => p.sizes))].sort((a,b) => (+a||0) - (+b||0) || a.localeCompare(b));
+  $('sizes').innerHTML = ['', ...all].map(s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${s===size}">${s ? 'Size ' + esc(s) : 'Tất cả size'}</button>`).join('');
+}
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function drawGrid() {
   const nq = norm(q);
-  const list = ALL.filter(p => (!brand || p.brand === brand) && (!nq || norm(p.name + ' ' + p.code + ' ' + p.brand).includes(nq)));
-  $('grid').innerHTML = list.map(p => `
-    <button class="card" data-code="${esc(p.code)}">
-      <div class="ph">${imgTag(p.images[0], 500, p.name)}</div>
-      <h3>${esc(p.name)}</h3>
-      <div class="br">${esc(p.brand)}</div>
-      <div class="pr">${money(p.price)}</div>
-    </button>`).join('');
-  $('empty').hidden = list.length > 0;
+  let list = ALL.filter(p => (!size || p.sizes.includes(size)) && (!nq || norm(p.name+' '+p.code+' '+p.brand).includes(nq)));
+  if (sort) list = [...list].sort((a,b) => sort === 'asc' ? a.price - b.price : b.price - a.price);
+  $('grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">Chưa có mẫu phù hợp. Thử size khác hoặc nhắn Zalo cho shop nhé.</p>';
 }
-$('brands').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; brand = b.dataset.b; drawBrands(); drawGrid(); });
-$('q').addEventListener('input', e => { q = e.target.value; drawGrid(); });
-$('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.code); });
+$('sizes').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; size = b.dataset.s; drawSizes(); drawGrid(); });
+$('q').addEventListener('input', e => { q = e.target.value; drawGrid(); if (q) $('shop').scrollIntoView({block:'start'}); });
+$('sort').addEventListener('change', e => { sort = e.target.value; drawGrid(); });
+document.addEventListener('click', e => { const c = e.target.closest('[data-code]'); if (c && !dlg.contains(c)) open(c.dataset.code); });
 
-// Chi tiết + đặt hàng
+// ===== Chi tiết + đặt hàng =====
 const dlg = $('dlg');
-let cur = null, sel = {};
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem('shop_customer') || '{}'); } catch (_) {}
+let cur = null, sel = {}, saved = {};
+try { saved = JSON.parse(localStorage.getItem('etam_customer') || '{}'); } catch (_) {}
 
-function openProduct(code) {
+function stepState() {
+  const need = (cur.colors.length ? 1 : 0) + (cur.sizes.length ? 1 : 0);
+  const got = (cur.colors.length && sel.color ? 1 : 0) + (cur.sizes.length && sel.size ? 1 : 0);
+  const filled = ['f_name','f_phone','f_addr'].every(id => $(id) && $(id).value.trim());
+  const s = [need === got, need === got && filled];
+  document.querySelectorAll('.steps span').forEach((x, i) => x.classList.toggle('on', i === 0 || s[i - 1]));
+  const sum = [sel.color, sel.size && 'size ' + sel.size].filter(Boolean).join(', ');
+  $('sum').textContent = sum ? 'Bạn chọn: ' + cur.name + ' · ' + sum : 'Chọn ' + [cur.colors.length && 'màu', cur.sizes.length && 'size'].filter(Boolean).join(' và ') + ' trước nhé';
+}
+
+function open(code) {
   cur = ALL.find(p => p.code === code); if (!cur) return;
-  sel = { color: cur.colors.length === 1 ? cur.colors[0] : '', size: '' };
+  sel = { color: cur.colors.length === 1 ? cur.colors[0] : '', size: size && cur.sizes.includes(size) ? size : '' };
   const ims = cur.images.length ? cur.images : [''];
-  $('dlgBody').innerHTML = `
-  <div class="dlg">
-    <div class="gal">
-      <div class="view"><div class="track" id="track">${ims.map((s, i) => imgTag(s, 1000, cur.name + ' ảnh ' + (i + 1), i ? '' : 'loading="eager"')).join('')}</div>
-      ${ims.length > 1 ? `<button class="nav prev" data-d="-1" aria-label="Ảnh trước">‹</button><button class="nav next" data-d="1" aria-label="Ảnh sau">›</button>` : ''}</div>
-      ${ims.length > 1 ? `
-      <div class="thumbs" id="thumbs">${ims.map((s, i) => `<button data-i="${i}" aria-current="${!i}" aria-label="Ảnh ${i + 1}">${imgTag(s, 120, '')}</button>`).join('')}</div>` : ''}
+  $('body').innerHTML = `
+  <div class="sh">
+    <div class="gal"><span class="grab"></span>
+      <div class="view"><div class="track" id="track">${ims.map((s,i) => img(s, 1000, cur.name + ' ảnh ' + (i+1), i ? '' : 'loading="eager"')).join('')}</div>
+      ${ims.length > 1 ? `<button class="nav prev" data-d="-1" aria-label="Ảnh trước">‹</button><button class="nav next" data-d="1" aria-label="Ảnh sau">›</button><span class="count" id="count">1/${ims.length}</span>` : ''}</div>
+      ${ims.length > 1 ? `<div class="thumbs" id="thumbs">${ims.map((s,i) => `<button data-i="${i}" aria-current="${!i}" aria-label="Ảnh ${i+1}">${img(s, 120)}</button>`).join('')}</div>` : ''}
     </div>
     <div class="info" id="info">
       <h2>${esc(cur.name)}</h2>
       <div class="pr">${money(cur.price)}</div>
-      <div class="br">${esc(cur.brand)} · Mã ${esc(cur.code)}</div>
+      <div class="meta">${esc(cur.brand)} · Mã ${esc(cur.code)}</div>
       ${cur.desc ? `<p class="desc">${esc(cur.desc)}</p>` : ''}
-      ${cur.colors.length ? `<div class="lbl">Màu</div><div class="opts" data-k="color">${cur.colors.map(c => `<button type="button" class="opt" data-v="${esc(c)}" aria-pressed="${c === sel.color}">${esc(c)}</button>`).join('')}</div>` : ''}
-      ${cur.sizes.length ? `<div class="lbl">Size</div><div class="opts" data-k="size">${cur.sizes.map(s => `<button type="button" class="opt" data-v="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}</div>` : ''}
+      <div class="steps" aria-hidden="true"><span></span><span></span><span></span></div>
+      ${cur.colors.length ? `<div class="lbl">1. Chọn màu</div><div class="opts" data-k="color">${cur.colors.map(c => `<button type="button" class="opt" data-v="${esc(c)}" aria-pressed="${c===sel.color}">${esc(c)}</button>`).join('')}</div>` : ''}
+      ${cur.sizes.length ? `<div class="lbl">${cur.colors.length ? '2' : '1'}. Chọn size <small>Phân vân size? Ghi chú chiều dài chân (cm)</small></div><div class="opts" data-k="size">${cur.sizes.map(s => `<button type="button" class="opt" data-v="${esc(s)}" aria-pressed="${s===sel.size}">${esc(s)}</button>`).join('')}</div>` : ''}
       <form id="form" novalidate>
         <div class="lbl" style="margin-bottom:0">Thông tin nhận hàng</div>
-        <label class="f"><span>Họ tên *</span><input id="f_name" autocomplete="name" required value="${esc(saved.name)}"></label>
-        <label class="f"><span>Số điện thoại *</span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(saved.phone)}"></label>
-        <label class="f"><span>Địa chỉ nhận hàng *</span><input id="f_addr" autocomplete="street-address" required value="${esc(saved.address)}"></label>
-        <label class="f"><span>Ghi chú</span><textarea id="f_note" rows="2" placeholder="Ví dụ: gọi trước khi giao, chân bè..."></textarea></label>
-        <p class="err" id="err" role="alert"></p>
-        <button class="send" id="send">Gửi phiếu đặt hàng</button>
+        <label class="f"><span>Họ tên *</span><input id="f_name" autocomplete="name" value="${esc(saved.name)}"></label>
+        <label class="f"><span>Số điện thoại *</span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(saved.phone)}"></label>
+        <label class="f"><span>Địa chỉ nhận hàng *</span><input id="f_addr" autocomplete="street-address" value="${esc(saved.address)}"></label>
+        <label class="f"><span>Ghi chú</span><textarea id="f_note" rows="2" placeholder="Ví dụ: chân dài 24cm, gọi trước khi giao..."></textarea></label>
+        <div class="sticky"><p class="err" id="err" role="alert"></p><button class="send" id="send">Gửi phiếu đặt hàng</button><p class="sum" id="sum"></p></div>
       </form>
     </div>
   </div>`;
-  dlg.showModal();
-  dlg.scrollTop = 0;
+  dlg.showModal(); stepState();
 }
-$('close').addEventListener('click', () => dlg.close());
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
+$('x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => {
+  if (e.target === dlg) return dlg.close();
   const o = e.target.closest('.opt');
-  if (o) { const k = o.parentElement.dataset.k; sel[k] = o.dataset.v;
-    o.parentElement.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === o)); $('err').textContent = ''; return; }
-  const n = e.target.closest('.nav');
-  if (n) { const t = $('track'); t.scrollBy({ left: t.clientWidth * +n.dataset.d, behavior: 'smooth' }); return; }
-  const th = e.target.closest('.thumbs button');
-  if (th) { const t = $('track'); t.scrollTo({ left: t.clientWidth * +th.dataset.i, behavior: 'smooth' }); }
+  if (o) { sel[o.parentElement.dataset.k] = o.dataset.v; o.parentElement.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === o)); $('err').textContent = ''; return stepState(); }
+  const n = e.target.closest('.nav'); if (n) { const t = $('track'); return t.scrollBy({ left: t.clientWidth * +n.dataset.d, behavior: 'smooth' }); }
+  const th = e.target.closest('.thumbs button'); if (th) { const t = $('track'); t.scrollTo({ left: t.clientWidth * +th.dataset.i, behavior: 'smooth' }); }
 });
+dlg.addEventListener('input', stepState);
 document.addEventListener('scroll', e => {
   if (e.target.id !== 'track') return;
   const t = e.target, i = Math.round(t.scrollLeft / t.clientWidth);
   document.querySelectorAll('#thumbs button').forEach((b, j) => b.setAttribute('aria-current', i === j));
+  if ($('count')) $('count').textContent = (i + 1) + '/' + t.children.length;
 }, true);
 dlg.addEventListener('keydown', e => {
   const t = $('track'); if (!t || e.target.matches('input,textarea')) return;
   if (e.key === 'ArrowRight') t.scrollBy({ left: t.clientWidth, behavior: 'smooth' });
   if (e.key === 'ArrowLeft') t.scrollBy({ left: -t.clientWidth, behavior: 'smooth' });
 });
-
 dlg.addEventListener('submit', e => {
   e.preventDefault();
   const err = $('err');
-  const order = {
-    code: cur.code, color: sel.color, size: sel.size,
-    name: $('f_name').value.trim(), phone: $('f_phone').value.trim(),
-    address: $('f_addr').value.trim(), note: $('f_note').value.trim()
-  };
-  if (cur.colors.length && !order.color) return err.textContent = 'Bạn chưa chọn màu.';
-  if (cur.sizes.length && !order.size) return err.textContent = 'Bạn chưa chọn size.';
-  if (!order.name) return err.textContent = 'Bạn chưa nhập họ tên.';
-  if (!/^(\+?84|0)\d{9,10}$/.test(order.phone.replace(/[\s.-]/g, ''))) return err.textContent = 'Số điện thoại chưa đúng.';
-  if (!order.address) return err.textContent = 'Bạn chưa nhập địa chỉ.';
+  const o = { code: cur.code, color: sel.color, size: sel.size, name: $('f_name').value.trim(), phone: $('f_phone').value.trim().replace(/[\s.-]/g,''), address: $('f_addr').value.trim(), note: $('f_note').value.trim() };
+  if (cur.colors.length && !o.color) return err.textContent = 'Bạn chưa chọn màu.';
+  if (cur.sizes.length && !o.size) return err.textContent = 'Bạn chưa chọn size.';
+  if (!o.name) return err.textContent = 'Bạn chưa nhập họ tên.';
+  if (!/^(\+?84|0)\d{9,10}$/.test(o.phone)) return err.textContent = 'Số điện thoại chưa đúng.';
+  if (!o.address) return err.textContent = 'Bạn chưa nhập địa chỉ.';
   err.textContent = '';
   const btn = $('send'); btn.disabled = true; btn.textContent = 'Đang gửi...';
-  try { localStorage.setItem('shop_customer', JSON.stringify({ name: order.name, phone: order.phone, address: order.address })); saved = { name: order.name, phone: order.phone, address: order.address }; } catch (_) {}
-  send(order).then(r => {
-    if (!r || !r.ok) throw new Error(r && r.error || 'Gửi không thành công');
-    $('info').innerHTML = `<div class="done"><div class="ck">✓</div><h2>Đã gửi phiếu đặt hàng!</h2>
-      <p>Mã phiếu của bạn: <code>${esc(r.orderId)}</code></p>
-      <p>Shop sẽ gọi số <b>${esc(order.phone)}</b> để báo còn hàng và chốt đơn <b>${esc(cur.name)}</b>${order.color ? ' màu ' + esc(order.color) : ''}${order.size ? ', size ' + esc(order.size) : ''}.</p>
-      <button class="send" onclick="document.getElementById('dlg').close()">Xem thêm mẫu khác</button></div>`;
-  }).catch(x => {
-    err.textContent = (x && x.message) || 'Có lỗi, bạn thử lại nhé.';
-    btn.disabled = false; btn.textContent = 'Gửi phiếu đặt hàng';
-  });
+  try { saved = { name: o.name, phone: o.phone, address: o.address }; localStorage.setItem('etam_customer', JSON.stringify(saved)); } catch (_) {}
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
+    .then(r => r.json()).then(r => {
+      if (!r || !r.ok) throw new Error(r && r.error || 'Gửi không thành công');
+      $('info').innerHTML = `<div class="done"><div class="ck">✓</div><h2>Đã gửi phiếu!</h2>
+        <p>Mã phiếu: <code>${esc(r.orderId)}</code></p>
+        <p>Etam Sneaker sẽ gọi <b>${esc(o.phone)}</b> báo còn hàng và chốt đơn <b>${esc(cur.name)}</b>${o.color ? ', màu ' + esc(o.color) : ''}${o.size ? ', size ' + esc(o.size) : ''}.</p>
+        <p class="meta">Cần gấp? Nhắn Zalo <a href="${zalo}" target="_blank" rel="noopener">${SHOP.phone}</a></p>
+        <button class="send" onclick="document.getElementById('dlg').close()">Xem thêm mẫu khác</button></div>`;
+    }).catch(x => { err.textContent = (x && x.message) || 'Có lỗi, bạn thử lại nhé.'; btn.disabled = false; btn.textContent = 'Gửi phiếu đặt hàng'; });
 });
 
-function send(order) {
-  if (DEMO) return new Promise(r => setTimeout(() => r({ ok: true, orderId: 'DEMO-0001' }), 600));
-  if (window.google && google.script && google.script.run) {
-    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).submitOrder(order));
-  }
-  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(order) }).then(r => r.json());
+function start(d) {
+  ALL = d.products || [];
+  $('hero').innerHTML = hero(); $('rails').innerHTML = rails();
+  drawSizes(); drawGrid();
 }
-
-drawBrands(); drawGrid();
+function load(n) {
+  fetch(API_URL + '?api=products').then(r => r.json()).then(start).catch(() => n > 0 ? setTimeout(() => load(n - 1), 1500)
+    : ($('grid').innerHTML = `<p class="empty">Không tải được danh sách giày. Bạn tải lại trang hoặc nhắn Zalo ${SHOP.phone} nhé.</p>`));
 }
 load(2);
+}
 </script>
 </body>
 </html>

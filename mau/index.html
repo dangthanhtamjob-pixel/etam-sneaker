@@ -166,7 +166,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body data-t="1">
+<body data-t="2">
 <header><div class="bar">
   <a class="logo" href="./" id="logo"><i>E</i><span>Etam Sneaker</span></a>
   <input class="search" id="q" type="search" placeholder="Tìm mẫu giày..." aria-label="Tìm mẫu giày">
@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 {
 const API_URL = 'https://script.google.com/macros/s/AKfycbwufrdKwKfFHV_yAqsIM4pBLNVPwaejmSGfW_V1NZW8EMSNlC5nDZgHA-PaQTtIbDvB2w/exec';
 const SHOP = { name: 'Etam Sneaker', phone: '0935935730' };
-const DEFAULT_THEME = '1';
+const DEFAULT_THEME = '2';
 const params = new URLSearchParams(location.search);
 const T = ['1','2','3'].includes(params.get('mau')) ? params.get('mau') : DEFAULT_THEME;
 document.body.dataset.t = T;
