@@ -160,7 +160,7 @@ body[data-t="2"] :focus-visible{outline-color:#111}
 
 .fab{position:fixed;right:16px;bottom:16px;z-index:15;width:58px;height:58px;border-radius:50%;background:#0068ff;color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(0,104,255,.35)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 90px}
-.picker{position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:30;background:#111;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.picker{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:30;background:#111;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .picker a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
 .picker a[aria-current=true]{background:#fff;color:#111}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -245,7 +245,7 @@ function hero() {
     </div></section>`;
   return `<section class="h3a wrap">
       <div class="hello"><h1>Chào bạn!<br>Hôm nay chọn <span>đôi nào</span>?</h1></div>
-      <div class="promo"><div><span class="pill">Chỉ từ ${money(minP)}</span><h2>${esc(f.name)}</h2><p style="margin:0 0 12px">Đặt online, shop gọi lại xác nhận size.</p>
+      <div class="promo"><div><span class="pill">Nổi bật · ${money(f.price)}</span><h2>${esc(f.name)}</h2><p style="margin:0 0 12px">Đặt online, shop gọi lại xác nhận size.</p>
         <button class="send" style="width:auto;padding:0 22px;background:#fff;color:var(--acc)" data-code="${esc(f.code)}">Xem ngay</button></div>${img(f.images[0], 700, f.name, 'loading="eager"')}</div>
     </section>`;
 }
