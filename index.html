@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etam Sneaker</title>
+<meta name="description" content="Etam Sneaker - xem mẫu giày, chọn màu, size và đặt hàng online. Hotline/Zalo 0935935730.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e7e7e7;--soft:#f4f4f2;--acc:#ff4d00;--ok:#0a8a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.bar{max-width:1240px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;margin-right:auto}
+.logo b{color:var(--acc)}
+.phone{color:#fff;text-decoration:none;font-weight:600;font-size:14px;opacity:.9}
+.search{flex:1 1 220px;max-width:420px;border:0;border-radius:999px;padding:10px 16px;font-size:16px;background:#2a2a2a;color:#fff}
+.search::placeholder{color:#aaa}
+.hero{background:var(--acc);color:#fff}
+.hero div{max-width:1240px;margin:auto;padding:28px 16px}
+.hero h1{margin:0;font-size:clamp(28px,5vw,48px);line-height:1.05;font-weight:800;letter-spacing:-1px}
+.hero p{margin:8px 0 0;font-size:16px;max-width:60ch}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr));gap:16px}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.card .ph{aspect-ratio:1;background:var(--soft);border-radius:14px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover img{transform:scale(1.04)}
+.card h3{margin:10px 0 2px;font-size:15px;font-weight:600;line-height:1.3}
+.card .pr{font-weight:800;color:var(--acc)}
+.card .br{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+footer{background:var(--ink);color:#bbb;font-size:14px}
+footer div{max-width:1240px;margin:auto;padding:20px 16px}
+/* Modal */
+dialog{border:0;padding:0;width:min(980px,100vw);max-width:100vw;max-height:100dvh;border-radius:18px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+@media(max-width:700px){dialog{border-radius:0;height:100dvh;margin:0}}
+.dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:700px){.dlg{grid-template-columns:minmax(0,1fr)}}
+.gal{background:var(--soft);align-self:start}
+.view{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px}
+.prev{left:10px}.next{right:10px}
+.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto}
+.thumbs button{flex:0 0 56px;height:56px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-current=true]{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{padding:22px 22px 28px;overflow-y:auto}
+.close{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:22px;cursor:pointer}
+.info h2{margin:0;font-size:26px;line-height:1.15;font-weight:800}
+.info .pr{font-size:22px;font-weight:800;color:var(--acc);margin:6px 0 4px}
+.info .desc{color:var(--mute);font-size:15px;margin:6px 0 0;white-space:pre-line}
+.lbl{font-weight:600;font-size:14px;margin:18px 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-width:52px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+form{display:grid;gap:10px;margin-top:18px}
+.f input,.f textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.f input:focus,.f textarea:focus,.opt:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.f span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.send{min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+.err{color:#c00;font-size:14px;min-height:1em;margin:0}
+.done{text-align:center;padding:30px 10px}
+.done .ck{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 12px}
+.done h2{margin:0 0 6px}
+.done code{font-size:20px;font-weight:800;background:var(--soft);padding:4px 10px;border-radius:8px}
+.demo{background:#fff3cd;color:#664d03;font-size:13px;text-align:center;padding:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Bản xem thử: đơn hàng gửi từ trang này không lưu vào Google Sheet.</div>
+<header><div class="bar">
+  <div class="logo" id="logo">Etam <b>Sneaker</b></div>
+  <a class="phone" id="phone" hidden></a>
+  <input class="search" id="q" type="search" placeholder="Tìm mẫu giày..." aria-label="Tìm mẫu giày">
+</div></header>
+<section class="hero"><div>
+  <h1>Chọn mẫu, chọn size,<br>shop gọi lại xác nhận.</h1>
+  <p>Bấm vào mẫu bạn thích, chọn màu và size rồi gửi phiếu đặt hàng. Shop sẽ liên hệ báo còn hàng và giao tận nơi.</p>
+</div></section>
+<main>
+  <div class="chips" id="brands"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Không tìm thấy mẫu phù hợp.</p>
+</main>
+<footer><div id="foot"></div></footer>
+
+<dialog id="dlg" aria-label="Chi tiết mẫu giày">
+  <button class="close" id="close" aria-label="Đóng">×</button>
+  <div id="dlgBody"></div>
+</dialog>
+
+<script>
+// ====== CÀI ĐẶT ======
+const API_URL = 'https://script.google.com/macros/s/AKfycbwufrdKwKfFHV_yAqsIM4pBLNVPwaejmSGfW_V1NZW8EMSNlC5nDZgHA-PaQTtIbDvB2w/exec';
+const SHOP_OVERRIDE = { name: 'Etam Sneaker', phone: '0935935730' };
+
+const grid0 = document.getElementById('grid');
+grid0.innerHTML = '<p class="empty">Đang tải mẫu giày...</p>';
+function load(tries) {
+  fetch(API_URL + '?api=products').then(r => r.json()).then(d => {
+    d.shop = Object.assign({}, d.shop, SHOP_OVERRIDE);
+    start(d);
+  }).catch(() => {
+    if (tries > 0) return setTimeout(() => load(tries - 1), 1500);
+    grid0.innerHTML = '<p class="empty">Không tải được danh sách giày. Bạn tải lại trang hoặc gọi/Zalo ' + SHOP_OVERRIDE.phone + ' nhé.</p>';
+  });
+}
+function start(RAW) {
+
+const DEMO = typeof RAW === 'object' && RAW.demo;
+const SHOP = RAW.shop || {name:'Shop Sneaker'};
+const ALL = RAW.products || [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => n ? Number(n).toLocaleString('vi-VN') + 'đ' : 'Liên hệ';
+const img = (src, w) => src.startsWith('drive:') ? 'https://lh3.googleusercontent.com/d/' + src.slice(6) + '=w' + w : src;
+const fallback = src => src.startsWith('drive:') ? 'https://drive.google.com/thumbnail?id=' + src.slice(6) + '&sz=w800' : '';
+const NOIMG = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#f4f4f2"/></svg>');
+const imgTag = (src, w, alt, extra='') => src
+  ? `<img src="${esc(img(src, w))}" data-fb="${esc(fallback(src))}" alt="${esc(alt)}" loading="lazy" ${extra}>`
+  : `<img src="${NOIMG}" alt="">`;
+
+document.addEventListener('error', e => {
+  const t = e.target;
+  if (t.tagName === 'IMG' && t.dataset.fb) { const f = t.dataset.fb; t.dataset.fb = ''; t.src = f; }
+}, true);
+
+// Header
+document.title = SHOP.name;
+const parts = SHOP.name.split(' ');
+$('logo').innerHTML = parts.length > 1 ? esc(parts.slice(0, -1).join(' ')) + ' <b>' + esc(parts.at(-1)) + '</b>' : '<b>' + esc(SHOP.name) + '</b>';
+if (SHOP.phone) { $('phone').hidden = false; $('phone').href = 'tel:' + SHOP.phone; $('phone').textContent = 'Gọi/Zalo: ' + SHOP.phone; }
+$('foot').textContent = '© ' + new Date().getFullYear() + ' ' + SHOP.name + (SHOP.phone ? ' · Hotline/Zalo ' + SHOP.phone : '');
+$('demo').hidden = !DEMO;
+
+// Danh sách + lọc
+let brand = '', q = '';
+const brands = [...new Set(ALL.map(p => p.brand).filter(Boolean))];
+function drawBrands() {
+  if (brands.length < 2) { $('brands').hidden = true; return; }
+  $('brands').innerHTML = ['', ...brands].map(b =>
+    `<button class="chip" data-b="${esc(b)}" aria-pressed="${b === brand}">${b ? esc(b) : 'Tất cả'}</button>`).join('');
+}
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+function drawGrid() {
+  const nq = norm(q);
+  const list = ALL.filter(p => (!brand || p.brand === brand) && (!nq || norm(p.name + ' ' + p.code + ' ' + p.brand).includes(nq)));
+  $('grid').innerHTML = list.map(p => `
+    <button class="card" data-code="${esc(p.code)}">
+      <div class="ph">${imgTag(p.images[0], 500, p.name)}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="br">${esc(p.brand)}</div>
+      <div class="pr">${money(p.price)}</div>
+    </button>`).join('');
+  $('empty').hidden = list.length > 0;
+}
+$('brands').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; brand = b.dataset.b; drawBrands(); drawGrid(); });
+$('q').addEventListener('input', e => { q = e.target.value; drawGrid(); });
+$('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.code); });
+
+// Chi tiết + đặt hàng
+const dlg = $('dlg');
+let cur = null, sel = {};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('shop_customer') || '{}'); } catch (_) {}
+
+function openProduct(code) {
+  cur = ALL.find(p => p.code === code); if (!cur) return;
+  sel = { color: cur.colors.length === 1 ? cur.colors[0] : '', size: '' };
+  const ims = cur.images.length ? cur.images : [''];
+  $('dlgBody').innerHTML = `
+  <div class="dlg">
+    <div class="gal">
+      <div class="view"><div class="track" id="track">${ims.map((s, i) => imgTag(s, 1000, cur.name + ' ảnh ' + (i + 1), i ? '' : 'loading="eager"')).join('')}</div>
+      ${ims.length > 1 ? `<button class="nav prev" data-d="-1" aria-label="Ảnh trước">‹</button><button class="nav next" data-d="1" aria-label="Ảnh sau">›</button>` : ''}</div>
+      ${ims.length > 1 ? `
+      <div class="thumbs" id="thumbs">${ims.map((s, i) => `<button data-i="${i}" aria-current="${!i}" aria-label="Ảnh ${i + 1}">${imgTag(s, 120, '')}</button>`).join('')}</div>` : ''}
+    </div>
+    <div class="info" id="info">
+      <h2>${esc(cur.name)}</h2>
+      <div class="pr">${money(cur.price)}</div>
+      <div class="br">${esc(cur.brand)} · Mã ${esc(cur.code)}</div>
+      ${cur.desc ? `<p class="desc">${esc(cur.desc)}</p>` : ''}
+      ${cur.colors.length ? `<div class="lbl">Màu</div><div class="opts" data-k="color">${cur.colors.map(c => `<button type="button" class="opt" data-v="${esc(c)}" aria-pressed="${c === sel.color}">${esc(c)}</button>`).join('')}</div>` : ''}
+      ${cur.sizes.length ? `<div class="lbl">Size</div><div class="opts" data-k="size">${cur.sizes.map(s => `<button type="button" class="opt" data-v="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}</div>` : ''}
+      <form id="form" novalidate>
+        <div class="lbl" style="margin-bottom:0">Thông tin nhận hàng</div>
+        <label class="f"><span>Họ tên *</span><input id="f_name" autocomplete="name" required value="${esc(saved.name)}"></label>
+        <label class="f"><span>Số điện thoại *</span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(saved.phone)}"></label>
+        <label class="f"><span>Địa chỉ nhận hàng *</span><input id="f_addr" autocomplete="street-address" required value="${esc(saved.address)}"></label>
+        <label class="f"><span>Ghi chú</span><textarea id="f_note" rows="2" placeholder="Ví dụ: gọi trước khi giao, chân bè..."></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="send" id="send">Gửi phiếu đặt hàng</button>
+      </form>
+    </div>
+  </div>`;
+  dlg.showModal();
+  dlg.scrollTop = 0;
+}
+$('close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+dlg.addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if (o) { const k = o.parentElement.dataset.k; sel[k] = o.dataset.v;
+    o.parentElement.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', b === o)); $('err').textContent = ''; return; }
+  const n = e.target.closest('.nav');
+  if (n) { const t = $('track'); t.scrollBy({ left: t.clientWidth * +n.dataset.d, behavior: 'smooth' }); return; }
+  const th = e.target.closest('.thumbs button');
+  if (th) { const t = $('track'); t.scrollTo({ left: t.clientWidth * +th.dataset.i, behavior: 'smooth' }); }
+});
+document.addEventListener('scroll', e => {
+  if (e.target.id !== 'track') return;
+  const t = e.target, i = Math.round(t.scrollLeft / t.clientWidth);
+  document.querySelectorAll('#thumbs button').forEach((b, j) => b.setAttribute('aria-current', i === j));
+}, true);
+dlg.addEventListener('keydown', e => {
+  const t = $('track'); if (!t || e.target.matches('input,textarea')) return;
+  if (e.key === 'ArrowRight') t.scrollBy({ left: t.clientWidth, behavior: 'smooth' });
+  if (e.key === 'ArrowLeft') t.scrollBy({ left: -t.clientWidth, behavior: 'smooth' });
+});
+
+dlg.addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('err');
+  const order = {
+    code: cur.code, color: sel.color, size: sel.size,
+    name: $('f_name').value.trim(), phone: $('f_phone').value.trim(),
+    address: $('f_addr').value.trim(), note: $('f_note').value.trim()
+  };
+  if (cur.colors.length && !order.color) return err.textContent = 'Bạn chưa chọn màu.';
+  if (cur.sizes.length && !order.size) return err.textContent = 'Bạn chưa chọn size.';
+  if (!order.name) return err.textContent = 'Bạn chưa nhập họ tên.';
+  if (!/^(\+?84|0)\d{9,10}$/.test(order.phone.replace(/[\s.-]/g, ''))) return err.textContent = 'Số điện thoại chưa đúng.';
+  if (!order.address) return err.textContent = 'Bạn chưa nhập địa chỉ.';
+  err.textContent = '';
+  const btn = $('send'); btn.disabled = true; btn.textContent = 'Đang gửi...';
+  try { localStorage.setItem('shop_customer', JSON.stringify({ name: order.name, phone: order.phone, address: order.address })); saved = { name: order.name, phone: order.phone, address: order.address }; } catch (_) {}
+  send(order).then(r => {
+    if (!r || !r.ok) throw new Error(r && r.error || 'Gửi không thành công');
+    $('info').innerHTML = `<div class="done"><div class="ck">✓</div><h2>Đã gửi phiếu đặt hàng!</h2>
+      <p>Mã phiếu của bạn: <code>${esc(r.orderId)}</code></p>
+      <p>Shop sẽ gọi số <b>${esc(order.phone)}</b> để báo còn hàng và chốt đơn <b>${esc(cur.name)}</b>${order.color ? ' màu ' + esc(order.color) : ''}${order.size ? ', size ' + esc(order.size) : ''}.</p>
+      <button class="send" onclick="document.getElementById('dlg').close()">Xem thêm mẫu khác</button></div>`;
+  }).catch(x => {
+    err.textContent = (x && x.message) || 'Có lỗi, bạn thử lại nhé.';
+    btn.disabled = false; btn.textContent = 'Gửi phiếu đặt hàng';
+  });
+});
+
+function send(order) {
+  if (DEMO) return new Promise(r => setTimeout(() => r({ ok: true, orderId: 'DEMO-0001' }), 600));
+  if (window.google && google.script && google.script.run) {
+    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).submitOrder(order));
+  }
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(order) }).then(r => r.json());
+}
+
+drawBrands(); drawGrid();
+}
+load(2);
+</script>
+</body>
+</html>
