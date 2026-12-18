@@ -181,7 +181,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
       <option value="">Mới nhất</option><option value="asc">Giá thấp đến cao</option><option value="desc">Giá cao đến thấp</option>
     </select>
   </div>
-  <div class="chips" id="sizes" aria-label="Lọc theo size"></div>
+  <div class="chips" id="brands" aria-label="Lọc theo thương hiệu"></div>
+  <div class="chips" id="sizes" aria-label="Lọc theo size" style="margin-top:8px"></div>
   <div class="grid" id="grid" style="margin-top:14px"><p class="empty">Đang tải mẫu giày...</p></div>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
@@ -218,7 +219,7 @@ if (params.has('mau')) {
   $('picker').innerHTML = [['1','Mẫu 1 Pastel'],['2','Mẫu 2 Bento'],['3','Mẫu 3 App']].map(([k,l]) => `<a href="?mau=${k}" aria-current="${k===T}">${l}</a>`).join('');
 }
 
-let ALL = [], size = '', q = '', sort = '';
+let ALL = [], size = '', brand = '', q = '', sort = '';
 const sizeRange = p => p.sizes.length ? (p.sizes.length > 1 ? p.sizes[0] + '–' + p.sizes.at(-1) : p.sizes[0]) : '';
 const cardHTML = p => `
   <button class="card" data-code="${esc(p.code)}">
@@ -257,6 +258,11 @@ function rails() {
           <div class="rail-h"><h3>Giá tốt</h3></div><div class="rail">${cheap.map(cardHTML).join('')}</div>`;
 }
 
+function drawBrands() {
+  const all = [...new Set(ALL.map(p => p.brand).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+  const n = b => ALL.filter(p => !b || p.brand === b).length;
+  $('brands').innerHTML = ['', ...all].map(b => `<button class="chip" data-b="${esc(b)}" aria-pressed="${b===brand}">${b ? esc(b) : 'Tất cả thương hiệu'} <small style="opacity:.6">${n(b)}</small></button>`).join('');
+}
 function drawSizes() {
   const all = [...new Set(ALL.flatMap(p => p.sizes))].sort((a,b) => (+a||0) - (+b||0) || a.localeCompare(b));
   $('sizes').innerHTML = ['', ...all].map(s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${s===size}">${s ? 'Size ' + esc(s) : 'Tất cả size'}</button>`).join('');
@@ -264,10 +270,11 @@ function drawSizes() {
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function drawGrid() {
   const nq = norm(q);
-  let list = ALL.filter(p => (!size || p.sizes.includes(size)) && (!nq || norm(p.name+' '+p.code+' '+p.brand).includes(nq)));
+  let list = ALL.filter(p => (!brand || p.brand === brand) && (!size || p.sizes.includes(size)) && (!nq || norm(p.name+' '+p.code+' '+p.brand).includes(nq)));
   if (sort) list = [...list].sort((a,b) => sort === 'asc' ? a.price - b.price : b.price - a.price);
   $('grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">Chưa có mẫu phù hợp. Thử size khác hoặc nhắn Zalo cho shop nhé.</p>';
 }
+$('brands').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; brand = b.dataset.b; drawBrands(); drawGrid(); });
 $('sizes').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; size = b.dataset.s; drawSizes(); drawGrid(); });
 $('q').addEventListener('input', e => { q = e.target.value; drawGrid(); if (q) $('shop').scrollIntoView({block:'start'}); });
 $('sort').addEventListener('change', e => { sort = e.target.value; drawGrid(); });
@@ -365,7 +372,7 @@ dlg.addEventListener('submit', e => {
 function start(d) {
   ALL = d.products || [];
   $('hero').innerHTML = hero(); $('rails').innerHTML = rails();
-  drawSizes(); drawGrid();
+  drawBrands(); drawSizes(); drawGrid();
 }
 function load(n) {
   fetch(API_URL + '?api=products').then(r => r.json()).then(start).catch(() => n > 0 ? setTimeout(() => load(n - 1), 1500)
