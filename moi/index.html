@@ -368,6 +368,7 @@ function addCur() {
 }
 
 function openCart(msg) {
+  $('toast').classList.remove('show');
   cart = cart.filter(it => prod(it.code));
   saveCart();
   const total = cart.reduce((s, it) => s + (prod(it.code).price || 0), 0);
